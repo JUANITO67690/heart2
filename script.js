@@ -7,6 +7,7 @@ const name2El = document.getElementById('name2');
 const toggleBtn = document.getElementById('toggleNameBox');
 const nameBox = document.getElementById('nameBox');
 const scene = document.getElementById('scene');
+const music = document.getElementById("loveMusic");
 
 toggleBtn.addEventListener('click', () => nameBox.classList.toggle('hidden'));
 
@@ -258,6 +259,16 @@ function init() {
     buildStars();
     buildParticles();
 }
+
+document.addEventListener("click", () => {
+
+    music.play().then(() => {
+        console.log("Music started");
+    }).catch(error => {
+        console.log(error);
+    });
+
+}, { once: true });
 
 init();
 loop();
